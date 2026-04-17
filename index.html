@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wordly — Interactive Dictionary</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-w">W</span>ordly
+    </div>
+    <p class="tagline">Your elegant language companion</p>
+  </header>
+
+  <main>
+    <section class="search-section" aria-label="Word search">
+      <form id="search-form" role="search" aria-label="Search for a word">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="word-input"
+            placeholder="Search a word…"
+            aria-label="Enter a word to search"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" id="search-btn" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results-section" aria-live="polite" aria-label="Word definition results">
+
+      <div id="loading-state" class="loading hidden" aria-busy="true">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Looking up your word…</p>
+      </div>
+
+      <div id="error-state" class="error-card hidden" role="alert">
+        <div class="error-icon" aria-hidden="true">✕</div>
+        <h2 id="error-title">Word not found</h2>
+        <p id="error-message">We couldn't find a definition for this word. Try checking the spelling or searching for a different word.</p>
+      </div>
+
+      <div id="word-result" class="word-card hidden">
+        <div class="word-header">
+          <div class="word-title-group">
+            <h1 id="result-word" class="result-word"></h1>
+            <span id="result-phonetic" class="phonetic"></span>
+          </div>
+          <button id="audio-btn" class="audio-btn hidden" aria-label="Play pronunciation">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+            </svg>
+            Listen
+          </button>
+        </div>
+
+        <div id="meanings-container" class="meanings-container"></div>
+
+        <div id="synonyms-section" class="synonyms-section hidden">
+          <h3 class="section-label">Synonyms</h3>
+          <div id="synonyms-list" class="synonyms-list" role="list"></div>
+        </div>
+
+        <div id="antonyms-section" class="antonyms-section hidden">
+          <h3 class="section-label">Antonyms</h3>
+          <div id="antonyms-list" class="antonyms-list" role="list"></div>
+        </div>
+
+        <div id="source-section" class="source-section">
+          <span class="source-label">Source:</span>
+          <a id="source-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="View source definition"></a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Powered by <a href="https://dictionaryapi.dev" target="_blank" rel="noopener noreferrer">Free Dictionary API</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
